@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a model built for spreadsheets sharpen photos? · Boğaç Ünver</title>
+  <meta name="description" content="Turning every pixel into a table row, and giving the table to a model that has only ever learned from tables.">
+  <meta property="og:title" content="Can a model built for spreadsheets sharpen photos? · Boğaç Ünver">
+  <meta property="og:description" content="Turning every pixel into a table row, and giving the table to a model that has only ever learned from tables.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bogacunver.github.io/projects/rpt-sr/">
+  <link rel="canonical" href="https://bogacunver.github.io/projects/rpt-sr/">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&amp;family=Barlow:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,400&amp;display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page project">
+
+<header class="site-head">
+  <a class="home" href="/" aria-label="Boğaç Ünver, home"><svg viewBox="0 0 7 5" aria-hidden="true"><path d="M0 0h.88v.88h-.88zM4 0h.88v.88h-.88zM0 1h.88v.88h-.88zM0 2h.88v.88h-.88zM1 2h.88v.88h-.88zM2 2h.88v.88h-.88zM4 2h.88v.88h-.88zM6 2h.88v.88h-.88zM0 3h.88v.88h-.88zM2 3h.88v.88h-.88zM4 3h.88v.88h-.88zM6 3h.88v.88h-.88zM0 4h.88v.88h-.88zM1 4h.88v.88h-.88zM2 4h.88v.88h-.88zM4 4h.88v.88h-.88zM5 4h.88v.88h-.88zM6 4h.88v.88h-.88z"/><path class="lamp" d="M6 0h.88v.88h-.88z"/></svg></a>
+  <nav aria-label="Main"><a href="/#projects" aria-current="true">Projects</a></nav>
+  <button class="button theme" type="button">Day</button>
+</header>
+
+<main id="main">
+<div class="opening">
+  <img src="/img/sleeve-rpt-sr.svg" width="336" height="336" alt="">
+  <div class="stack">
+    <h1>Can a model built for spreadsheets sharpen photos?</h1>
+    <p class="verdict yes">Yes, on the first five test images</p>
+    <p class="measured">36.02 dB against 35.32 dB</p>
+  </div>
+</div>
+
+<section class="part">
+  <h2>How it works</h2>
+  <div class="text">
+    <p class="read">Every pixel becomes a table row. The row holds the pixel and its neighbours, and predicts the four sharper pixels that should take its place.</p>
+    <p class="aside">The model’s weights never change. It learns from example rows placed in front of it.</p>
+  </div>
+  <div class="figure">
+    <div><div class="art"><img src="/img/patch.svg" width="120" height="120" alt=""></div><p>5 × 5 pixels</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="grow"><div class="art"><img src="/img/patch-row.svg" width="500" height="20" alt=""></div><p>One table row, 25 values</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><div class="art"><img src="/img/patch-out.svg" width="48" height="48" alt=""></div><p>2 × 2 sharper pixels</p></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What happened</h2>
+  <div class="text">
+    <p class="read">It beat every ordinary method given exactly the same table.</p>
+    <p class="aside">Ridge drew level on one image, the smoothest of the five.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col" style="width: 26%">Method</th><th scope="col">One cell is 0.1 dB</th><th scope="col" class="num" style="width: 20%">Gain, dB</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">kNN</th><td><div class="cells"><i style="--gain: 0.54"></i></div></td><td class="num">+0.54</td></tr>
+      <tr><th scope="row">Ridge</th><td><div class="cells"><i style="--gain: 1.38"></i></div></td><td class="num">+1.38</td></tr>
+      <tr><th scope="row">LightGBM, tuned</th><td><div class="cells"><i style="--gain: 1.63"></i></div></td><td class="num">+1.63</td></tr>
+      <tr class="best"><th scope="row">RPT</th><td><div class="cells"><i style="--gain: 2.33"></i></div></td><td class="num">+2.33</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Average gain over plain enlargement, five images. RPT is the spreadsheet model.</p>
+</section>
+
+<section class="part">
+  <h2>Along the way</h2>
+  <div class="findings">
+    <div class="stack tight">
+      <h3>Does it care what the columns are called?</h3>
+      <p class="verdict no">No</p>
+      <p class="measured">36.02 dB against 36.01 dB</p>
+    </div>
+    <div class="stack tight">
+      <h3>Is it quick enough to use?</h3>
+      <p class="verdict no">No</p>
+      <p class="measured">10 min to 2.6 h per image, against 2.5 s</p>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <h2>Still open</h2>
+  <ul class="open-list read">
+    <li>Does it hold on the second test set?</li>
+    <li>Does it help to tell the model where each pixel sits?</li>
+    <li>Is a 3 × 3 patch enough?</li>
+  </ul>
+</section>
+
+<nav class="more" aria-label="More projects">
+  <a href="/projects/decision-ensemble/"><img src="/img/sleeve-decision-ensemble.svg" width="96" height="96" alt=""><span>Previous <strong>Do several smaller models beat one large one?</strong></span></a>
+  <a href="/projects/night-city/"><img src="/img/sleeve-night-city.svg" width="96" height="96" alt=""><span>Next <strong>Night City</strong></span></a>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <a href="https://github.com/bogacunver">GitHub</a>
+</footer>
+
+</div>
+</body>
+</html>

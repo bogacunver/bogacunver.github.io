@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do several smaller models beat one large one? · Boğaç Ünver</title>
+  <meta name="description" content="Three smaller decision models against one of 31B: which is right more often, and at what cost?">
+  <meta property="og:title" content="Do several smaller models beat one large one? · Boğaç Ünver">
+  <meta property="og:description" content="Three smaller decision models against one of 31B: which is right more often, and at what cost?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bogacunver.github.io/projects/decision-ensemble/">
+  <link rel="canonical" href="https://bogacunver.github.io/projects/decision-ensemble/">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&amp;family=Barlow:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,400&amp;display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page project">
+
+<header class="site-head">
+  <a class="home" href="/" aria-label="Boğaç Ünver, home"><svg viewBox="0 0 7 5" aria-hidden="true"><path d="M0 0h.88v.88h-.88zM4 0h.88v.88h-.88zM0 1h.88v.88h-.88zM0 2h.88v.88h-.88zM1 2h.88v.88h-.88zM2 2h.88v.88h-.88zM4 2h.88v.88h-.88zM6 2h.88v.88h-.88zM0 3h.88v.88h-.88zM2 3h.88v.88h-.88zM4 3h.88v.88h-.88zM6 3h.88v.88h-.88zM0 4h.88v.88h-.88zM1 4h.88v.88h-.88zM2 4h.88v.88h-.88zM4 4h.88v.88h-.88zM5 4h.88v.88h-.88zM6 4h.88v.88h-.88z"/><path class="lamp" d="M6 0h.88v.88h-.88z"/></svg></a>
+  <nav aria-label="Main"><a href="/#projects" aria-current="true">Projects</a></nav>
+  <button class="button theme" type="button">Day</button>
+</header>
+
+<main id="main">
+<div class="opening">
+  <img src="/img/sleeve-decision-ensemble.svg" width="336" height="336" alt="">
+  <div class="stack">
+    <h1>Do several smaller models beat one large one?</h1>
+    <p class="verdict open">Not known yet</p>
+    <p class="read">And if they do, what does it cost? The code is ready. The models haven’t been compared yet.</p>
+  </div>
+</div>
+
+<section class="part">
+  <h2>How it works</h2>
+  <div class="text">
+    <p class="read">These models don’t write text. Give one a question with fixed options, and it returns how likely each option is. Three smaller models answer separately, and their odds are combined into one answer.</p>
+    <p class="aside">Each of the three grew from a different base model. They only help each other if they make different mistakes.</p>
+  </div>
+  <div class="figure">
+    <div class="grow"><div class="art trio">
+      <img src="/img/odds-1.svg" width="120" height="60" alt=""><img src="/img/odds-2.svg" width="120" height="60" alt=""><img src="/img/odds-3.svg" width="120" height="60" alt="">
+    </div><p>Three models, three options each. The second one disagrees.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><div class="art"><img src="/img/odds-mean.svg" width="240" height="120" alt=""></div><p>Their average</p></div>
+  </div>
+  <p class="small">An example of the method, not a result.</p>
+</section>
+
+<section class="part">
+  <h2>The models</h2>
+  <table>
+    <thead><tr><th scope="col" style="width: 44%">Model</th><th scope="col" class="num" style="width: 20%">Size</th><th scope="col">Part</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nemotron 3.5 Decision</th><td class="num">8B</td><td>One of the three</td></tr>
+      <tr><th scope="row">elephant-1</th><td class="num">9B</td><td>One of the three</td></tr>
+      <tr><th scope="row">groundhog-1</th><td class="num">26B</td><td>One of the three</td></tr>
+      <tr><th scope="row">bison-1</th><td class="num">31B</td><td>The one to beat</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Size is the number of parameters, in billions. groundhog-1 uses only about 4B of them at a time.</p>
+</section>
+
+<section class="part">
+  <h2>Still open</h2>
+  <ul class="open-list read">
+    <li>Do the three make the same mistakes?</li>
+    <li>Together, do they beat the large one at the same cost or less?</li>
+    <li>Is it enough to ask the cheapest first, and the others only when it’s unsure?</li>
+  </ul>
+</section>
+
+<nav class="more" aria-label="More projects">
+  <a href="/projects/night-city/"><img src="/img/sleeve-night-city.svg" width="96" height="96" alt=""><span>Previous <strong>Night City</strong></span></a>
+  <a href="/projects/rpt-sr/"><img src="/img/sleeve-rpt-sr.svg" width="96" height="96" alt=""><span>Next <strong>Can a model built for spreadsheets sharpen photos?</strong></span></a>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <a href="https://github.com/bogacunver">GitHub</a>
+</footer>
+
+</div>
+</body>
+</html>

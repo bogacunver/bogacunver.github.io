@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boğaç Ünver</title>
+  <meta name="description" content="Projects by Boğaç Ünver: a question, the smallest thing that could answer it, and what happened.">
+  <meta property="og:title" content="Boğaç Ünver">
+  <meta property="og:description" content="Projects by Boğaç Ünver: a question, the smallest thing that could answer it, and what happened.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bogacunver.github.io/">
+  <link rel="canonical" href="https://bogacunver.github.io/">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&amp;family=Barlow:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,400&amp;display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="home" href="/" aria-label="Boğaç Ünver, home"><svg viewBox="0 0 7 5" aria-hidden="true"><path d="M0 0h.88v.88h-.88zM4 0h.88v.88h-.88zM0 1h.88v.88h-.88zM0 2h.88v.88h-.88zM1 2h.88v.88h-.88zM2 2h.88v.88h-.88zM4 2h.88v.88h-.88zM6 2h.88v.88h-.88zM0 3h.88v.88h-.88zM2 3h.88v.88h-.88zM4 3h.88v.88h-.88zM6 3h.88v.88h-.88zM0 4h.88v.88h-.88zM1 4h.88v.88h-.88zM2 4h.88v.88h-.88zM4 4h.88v.88h-.88zM5 4h.88v.88h-.88zM6 4h.88v.88h-.88z"/><path class="lamp" d="M6 0h.88v.88h-.88z"/></svg></a>
+  <nav aria-label="Main"><a href="/#projects">Projects</a></nav>
+  <button class="button theme" type="button">Day</button>
+</header>
+
+<main id="main">
+<div class="intro">
+  <figure>
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/street-narrow.svg" width="440" height="360">
+      <img src="/img/street-wide.svg" width="1400" height="320" alt="A dark city street in lit cells. Three windows are on, one for each piece on the site: two amber, one white.">
+    </picture>
+    <figcaption class="small">Each lit window is something on this site. The amber ones are still being worked on.</figcaption>
+  </figure>
+  <div class="name">
+    <h1>Boğaç Ünver</h1>
+    <p class="read">I ask a question, build the smallest thing that could answer it, and write down what happened.</p>
+  </div>
+</div>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+
+  <article class="feature large">
+    <img class="sleeve" src="/img/sleeve-rpt-sr.svg" width="432" height="432" alt="">
+    <div class="stack">
+      <h3><a href="/projects/rpt-sr/">Can a model built for spreadsheets sharpen photos?</a></h3>
+      <p class="verdict yes">Yes, on the first five test images</p>
+      <p class="read">I turned every pixel into a table row and gave the table to a model that had only ever learned from tables. It beat a tuned LightGBM on every image.</p>
+      <p class="measured">36.02 dB against 35.32 dB</p>
+    </div>
+  </article>
+
+  <article class="wide">
+    <div class="sleeve"><img src="/img/train.svg" width="1400" height="220" alt=""></div>
+    <div class="about">
+      <div class="stack tight">
+        <h3><a href="/projects/night-city/">Night City</a></h3>
+        <p class="verdict open">Still growing</p>
+      </div>
+      <div class="stack">
+        <p class="read">A street at night that plays itself in the browser: rain, distant trains, slow chords. Nobody arranges it, and no two nights are the same.</p>
+        <a class="button" href="https://night-city-orcin.vercel.app/">Open Night City</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feature small-sleeve">
+    <img class="sleeve" src="/img/sleeve-decision-ensemble.svg" width="240" height="240" alt="">
+    <div class="stack">
+      <h3><a href="/projects/decision-ensemble/">Do several smaller models beat one large one?</a></h3>
+      <p class="verdict open">Not known yet</p>
+      <p class="read">And if they do, what does it cost? Three smaller models against one of 31B.</p>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer class="site-foot">
+  <a href="https://github.com/bogacunver">GitHub</a>
+</footer>
+
+</div>
+</body>
+</html>
