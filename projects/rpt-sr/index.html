@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Can a model built for spreadsheets sharpen photos? · Boğaç Ünver</title>
-  <meta name="description" content="Turning every pixel into a table row, and giving the table to a model that has only ever learned from tables.">
+  <meta name="description" content="Turning every pixel into a table row, and giving the table to a model trained on tables, not photos.">
   <meta property="og:title" content="Can a model built for spreadsheets sharpen photos? · Boğaç Ünver">
-  <meta property="og:description" content="Turning every pixel into a table row, and giving the table to a model that has only ever learned from tables.">
+  <meta property="og:description" content="Turning every pixel into a table row, and giving the table to a model trained on tables, not photos.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bogacunver.github.io/projects/rpt-sr/">
   <link rel="canonical" href="https://bogacunver.github.io/projects/rpt-sr/">
@@ -32,7 +32,7 @@
   <img src="/img/sleeve-rpt-sr.svg" width="336" height="336" alt="">
   <div class="stack">
     <h1>Can a model built for spreadsheets sharpen photos?</h1>
-    <p class="verdict yes">Yes, on the first five test images</p>
+    <p class="verdict yes">Yes, on five test photos</p>
     <p class="measured">36.02 dB against 35.32 dB</p>
   </div>
 </div>
@@ -40,48 +40,64 @@
 <section class="part">
   <h2>How it works</h2>
   <div class="text">
-    <p class="read">Every pixel becomes a table row. The row holds the pixel and its neighbours, and predicts the four sharper pixels that should take its place.</p>
-    <p class="aside">The model’s weights never change. It learns from example rows placed in front of it.</p>
+    <p class="read">Each photo is shrunk to half its size, enlarged again, and compared with the original. Every small pixel becomes a table row: the pixel and its neighbours. From that row, the model predicts how to correct the four pixels that take its place.</p>
+    <p class="aside">The model’s weights never change. It learns from example rows made from the same photo.</p>
   </div>
   <div class="figure">
     <div><div class="art"><img src="/img/patch.svg" width="120" height="120" alt=""></div><p>5 × 5 pixels</p></div>
     <span class="arrow" aria-hidden="true">→</span>
     <div class="grow"><div class="art"><img src="/img/patch-row.svg" width="500" height="20" alt=""></div><p>One table row, 25 values</p></div>
     <span class="arrow" aria-hidden="true">→</span>
-    <div><div class="art"><img src="/img/patch-out.svg" width="48" height="48" alt=""></div><p>2 × 2 sharper pixels</p></div>
+    <div><div class="art"><img src="/img/patch-out.svg" width="48" height="48" alt=""></div><p>2 × 2 corrected pixels</p></div>
   </div>
 </section>
 
 <section class="part">
   <h2>What happened</h2>
   <div class="text">
-    <p class="read">It beat every ordinary method given exactly the same table.</p>
-    <p class="aside">Ridge drew level on one image, the smoothest of the five.</p>
+    <p class="read">On average, it beat three ordinary methods given exactly the same table.</p>
+    <p class="aside">Ridge came out 0.02 dB ahead on one image, the easiest of the five to enlarge.</p>
   </div>
-  <table>
-    <thead><tr><th scope="col" style="width: 26%">Method</th><th scope="col">One cell is 0.1 dB</th><th scope="col" class="num" style="width: 20%">Gain, dB</th></tr></thead>
+  <table class="results">
+    <thead><tr><th scope="col">Method</th><th scope="col">One cell is 0.1 dB</th><th scope="col" class="num">Gain, dB</th></tr></thead>
     <tbody>
       <tr><th scope="row">kNN</th><td><div class="cells"><i style="--gain: 0.54"></i></div></td><td class="num">+0.54</td></tr>
       <tr><th scope="row">Ridge</th><td><div class="cells"><i style="--gain: 1.38"></i></div></td><td class="num">+1.38</td></tr>
-      <tr><th scope="row">LightGBM, tuned</th><td><div class="cells"><i style="--gain: 1.63"></i></div></td><td class="num">+1.63</td></tr>
+      <tr><th scope="row">LightGBM</th><td><div class="cells"><i style="--gain: 1.63"></i></div></td><td class="num">+1.63</td></tr>
       <tr class="best"><th scope="row">RPT</th><td><div class="cells"><i style="--gain: 2.33"></i></div></td><td class="num">+2.33</td></tr>
     </tbody>
   </table>
-  <p class="small">Average gain over plain enlargement, five images. RPT is the spreadsheet model.</p>
+  <p class="small">Average gain over plain enlargement, five images, one run each. RPT is the spreadsheet model. dB measures how close the brightness is to the original photo, and higher is closer. Colour is enlarged the plain way.</p>
 </section>
 
 <section class="part">
   <h2>Along the way</h2>
   <div class="findings">
-    <div class="stack tight">
+    <div>
+      <h3>Does it beat a method made for photos?</h3>
+      <p class="verdict no">No</p>
+      <p class="measured">36.02 dB against 37.37 dB published for <a href="https://arxiv.org/abs/1712.06087">ZSSR</a>, which also learns from the photo itself</p>
+    </div>
+    <div>
+      <h3>Does a standard <span class="whole">clean-up</span> step close the gap?</h3>
+      <p class="verdict no">No, but it narrows it</p>
+      <p class="measured">RPT’s lead over LightGBM goes from 0.70 dB to 0.54 dB</p>
+    </div>
+    <div>
+      <h3>Does it still win at four times the size?</h3>
+      <p class="verdict yes">Yes, on all five</p>
+      <p class="measured">29.74 dB against 29.29 dB for kNN, the next best.</p>
+      <p class="small">Done in two steps, clean-up included. The 2× scores above have no clean-up.</p>
+    </div>
+    <div>
       <h3>Does it care what the columns are called?</h3>
       <p class="verdict no">No</p>
-      <p class="measured">36.02 dB against 36.01 dB</p>
+      <p class="measured">Within about 0.03 dB on average, whatever they’re called</p>
     </div>
-    <div class="stack tight">
+    <div>
       <h3>Is it quick enough to use?</h3>
       <p class="verdict no">No</p>
-      <p class="measured">10 min to 2.6 h per image, against 2.5 s</p>
+      <p class="measured">10 min to 2.6 h per image on a Mac’s GPU, against about 2.5 s for LightGBM</p>
     </div>
   </div>
 </section>

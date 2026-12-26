@@ -109,7 +109,10 @@ h2 a:hover, h3 a:hover, .more a:hover strong { text-decoration: underline; text-
 .part { display: flex; flex-direction: column; gap: 24px; }
 .text { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 320px); justify-content: space-between; gap: 16px 64px; align-items: start; }
 .aside { border-top: 1px solid var(--control); padding-top: 8px; font-size: 16px; color: var(--muted); }
-.findings { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.findings > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 64px; border-top: 1px solid var(--line); padding: 16px 0; }
+.findings > div > * { grid-column: 2; }
+.findings h3 { grid-column: 1; grid-row: 1 / span 3; }
+.whole { white-space: nowrap; }
 .open-list { padding-left: 24px; list-style: square; display: flex; flex-direction: column; gap: 16px; max-width: 620px; }
 .open-list li::marker { color: var(--lamp); }
 .terms > div { display: grid; grid-template-columns: 160px minmax(0, 620px); gap: 4px 24px; align-items: baseline; border-top: 1px solid var(--line); padding: 12px 0; }
@@ -126,6 +129,8 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 th, td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; font-size: 16px; overflow-wrap: break-word; }
 th:last-child, td:last-child { padding-right: 0; }
 thead th { padding-block: 8px; border-color: var(--control); color: var(--muted); font-weight: 600; }
+.results th:first-child { width: 26%; }
+.results th:last-child { width: 20%; }
 .num { text-align: right; }
 td + td, .num + td, .num + th { padding-left: 12px; }
 td.num { font: 400 14px/1.5 var(--mono); }
@@ -145,7 +150,8 @@ tr.best th, tr.best td { font-weight: 600; }
   h1 { font-size: 44px; }
   .intro h1 { font-size: 56px; }
   .opening, .feature { align-items: flex-start; }
-  .text, .findings, .more { grid-template-columns: minmax(0, 1fr); }
+  .text, .findings > div, .more { grid-template-columns: minmax(0, 1fr); }
+  .findings > div > *, .findings h3 { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 640px) {
   h1 { font-size: 36px; }
@@ -167,5 +173,9 @@ tr.best th, tr.best td { font-weight: 600; }
   .figure .trio img { flex: 1 1 0; min-width: 0; }
   .figure .arrow { display: none; }
   .more a { gap: 16px; }
+}
+@media (max-width: 380px) {
+  .results th:first-child { width: 88px; }
+  .results th:last-child { width: 72px; }
 }
 @media print { .site-head nav, .theme, .more { display: none !important; } }
