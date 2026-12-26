@@ -106,6 +106,8 @@ h2 a:hover, h3 a:hover, .more a:hover strong { text-decoration: underline; text-
 .opening img { flex: 0 1 336px; min-width: 0; }
 .opening .stack { flex: 1 1 320px; }
 .opening .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 8px; }
+.still { display: flex; flex-direction: column; gap: 8px; }
+.still img { width: 100%; }
 .part { display: flex; flex-direction: column; gap: 24px; }
 .text { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 320px); justify-content: space-between; gap: 16px 64px; align-items: start; }
 .aside { border-top: 1px solid var(--control); padding-top: 8px; font-size: 16px; color: var(--muted); }
