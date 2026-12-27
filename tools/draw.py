@@ -118,7 +118,7 @@ def street_wide():
         for wy in range(27-h,22,4):
             for wx in range(x+2,x+w-2,3): g.rect(wx,wy,1,2,'R')
         x+=w
-    lit=[(2,'l'),(4,'b'),(9,'l')]
+    lit=[(2,'l'),(4,'b'),(9,'b')]
     g.rect(0,25,140,1,'B')
     for i,c in lit:
         if i>=len(b): i=len(b)-1
@@ -133,7 +133,7 @@ def street_wide():
 def street_narrow():
     """The same street for a phone, 44 x 36 cells. Keep its lit windows in step with street_wide."""
     g=G(44,36);x=0
-    lit={(0,1):(2,'l'),(1,2):(3,'b'),(3,0):(3,'l')}
+    lit={(0,1):(2,'l'),(1,2):(3,'b'),(3,0):(3,'b')}
     for i,(w,h) in enumerate([(11,20),(11,25),(11,17),(11,27)]):
         g.rect(x,29-h,w,h,'q')
         if i%2: g.rect(x,29-h,w,1,'R')

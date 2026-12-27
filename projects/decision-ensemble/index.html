@@ -32,15 +32,15 @@
   <img src="/img/sleeve-decision-ensemble.svg" width="336" height="336" alt="">
   <div class="stack">
     <h1>Do several smaller models beat one large one?</h1>
-    <p class="verdict open">Not known yet</p>
-    <p class="read">And if they do, what does it cost? The code is ready. The models haven’t been compared yet.</p>
+    <p class="verdict yes">It only took one</p>
+    <p class="read">On one kind of question, an 8B model on its own beat the 31B one. It did even better when it could ask a second model when unsure. Three models combined didn’t clearly win.</p>
   </div>
 </div>
 
 <section class="part">
   <h2>How it works</h2>
   <div class="text">
-    <p class="read">These models don’t write text. Give one a question with fixed options, and it returns how likely each option is. Three smaller models answer separately, and their odds are combined into one answer.</p>
+    <p class="read">These models don’t write text. Give one a question with fixed options, and it returns how likely each option is. Three smaller models answer separately, and their odds are combined into one answer. In a later version, Nemotron answers first. Only when it’s less than 88% sure does it ask a second model, and the two sets of odds are combined.</p>
     <p class="aside">Each of the three grew from a different base model. They only help each other if they make different mistakes.</p>
   </div>
   <div class="figure">
@@ -48,7 +48,7 @@
       <img src="/img/odds-1.svg" width="120" height="60" alt=""><img src="/img/odds-2.svg" width="120" height="60" alt=""><img src="/img/odds-3.svg" width="120" height="60" alt="">
     </div><p>Three models, three options each. The second one disagrees.</p></div>
     <span class="arrow" aria-hidden="true">→</span>
-    <div><div class="art"><img src="/img/odds-mean.svg" width="240" height="120" alt=""></div><p>Their average</p></div>
+    <div><div class="art"><img src="/img/odds-mean.svg" width="240" height="120" alt=""></div><p>Their odds combined</p></div>
   </div>
   <p class="small">An example of the method, not a result.</p>
 </section>
@@ -61,18 +61,94 @@
       <tr><th scope="row">Nemotron 3.5 Decision</th><td class="num">8B</td><td>One of the three</td></tr>
       <tr><th scope="row">elephant-1</th><td class="num">9B</td><td>One of the three</td></tr>
       <tr><th scope="row">groundhog-1</th><td class="num">26B</td><td>One of the three</td></tr>
+      <tr><th scope="row">mammoth-1</th><td class="num">27B</td><td>Added later, as the second opinion</td></tr>
       <tr><th scope="row">bison-1</th><td class="num">31B</td><td>The one to beat</td></tr>
     </tbody>
   </table>
-  <p class="small">Size is the number of parameters, in billions. groundhog-1 uses only about 4B of them at a time.</p>
+  <p class="small">Size is the number of parameters, in billions. <span class="whole">groundhog-1</span> uses only about 4B of them at a time.</p>
+</section>
+
+<section class="part">
+  <h2>One of the questions</h2>
+  <div class="text">
+    <p class="read">The model gets a list of rules and a claim. It checks the rules in order, and the first one that applies decides: approve, reject, manager review or finance review.</p>
+    <p class="aside">A real question from the test, shortened. I picked it because asking <span class="whole">mammoth-1</span> helped.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>The claim</dt><dd class="read">An employee in support went on an international trip for training. It wasn’t approved in advance, and there’s no receipt. The invoices are $388, $158 and $149, and the department has $747 left.</dd></div>
+    <div><dt>Rule 1</dt><dd class="read">Manager review if the trip was international, there’s no receipt and it wasn’t approved in advance. Only for the sales department.</dd></div>
+    <div><dt>Rule 2</dt><dd class="read">Reject if it isn’t for software and the total is more than the department has left.</dd></div>
+    <div><dt>Rules 3 to 6</dt><dd class="read">None of them fits this claim.</dd></div>
+    <div><dt>Rule 7</dt><dd class="read">Finance review if an employee went on an international trip, unless the total is more than the department has left.</dd></div>
+    <div><dt>Otherwise</dt><dd class="read">Approve if no rule applies.</dd></div>
+    <div><dt>Right answer</dt><dd class="read">Finance review. Rule 1 is only for sales, and the total of $695 is less than the $747 left, so rule 7 decides.</dd></div>
+  </dl>
+  <table class="odds">
+    <thead><tr><th scope="col">What they said</th><th scope="col" class="num">Approve</th><th scope="col" class="num">Finance review</th><th scope="col" class="num">Other two</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nemotron</th><td class="num">64%</td><td class="num">36%</td><td class="num">0%</td></tr>
+      <tr><th scope="row">mammoth-1</th><td class="num">15%</td><td class="num">71%</td><td class="num">14%</td></tr>
+      <tr class="best"><th scope="row">Combined</th><td class="num">37%</td><td class="num">61%</td><td class="num">2%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Nemotron was wrong but only 64% sure, so it asked. That doesn’t always help: on the 688 questions where it asked, combining the odds fixed 107 wrong answers and spoiled 60 right ones.</p>
+</section>
+
+<section class="part">
+  <h2>What happened</h2>
+  <div class="text">
+    <div class="stack">
+      <p class="read">On 499 test questions, the three together got 64.5% right and <span class="whole">bison-1</span> got 63.1%. That’s too close to call.</p>
+      <p class="read">Nemotron alone scored higher than the three together. The other two were too weak and pulled it down. So I kept Nemotron and looked for a stronger partner, which turned out to be <span class="whole">mammoth-1</span>. Asking it every time costs as much as <span class="whole">bison-1</span>, so Nemotron asks only when it’s unsure. It’s still overconfident, so it misses some of its own mistakes.</p>
+      <p class="read">I fixed that setup and ran it on 2,000 new questions.</p>
+    </div>
+    <p class="aside">Every question is the same made-up task: apply a written expense policy to one claim. There are four possible outcomes, so guessing gets 25%. It may not hold for other decisions.</p>
+  </div>
+  <table class="scores">
+    <thead><tr><th scope="col">2,000 new questions</th><th scope="col" class="num">Correct</th><th scope="col" class="num">API cost per 1,000</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">bison-1, the large one</th><td class="num">60.4%</td><td class="num">$0.060</td></tr>
+      <tr><th scope="row">mammoth-1 alone</th><td class="num">61.4%</td><td class="num">$0.060</td></tr>
+      <tr><th scope="row">Nemotron alone</th><td class="num">66.7%</td><td class="num">$0</td></tr>
+      <tr class="best"><th scope="row">Nemotron, asking mammoth-1 when unsure</th><td class="num">69.0%</td><td class="num">$0.021</td></tr>
+    </tbody>
+  </table>
+  <p class="small"><span class="whole">mammoth-1</span> was asked on 34% of the questions. Nemotron runs on my Mac, so it has no API cost, but it takes just under 2 seconds per question.</p>
+</section>
+
+<section class="part">
+  <h2>Along the way</h2>
+  <div class="findings">
+    <div>
+      <h3>Do the three make the same mistakes?</h3>
+      <p class="verdict part-yes">Partly</p>
+      <p class="measured">All three wrong on 17% of test questions, against about 9% if their mistakes were unrelated</p>
+    </div>
+    <div>
+      <h3>Does the smallest one beat the large one on its own?</h3>
+      <p class="verdict yes">Yes, in both runs</p>
+      <p class="measured">67.3% against 63.1%, then 66.7% against 60.4%</p>
+      <p class="small">I only planned this comparison for the second run.</p>
+    </div>
+    <div>
+      <h3>Is it enough to ask a second model only when the first is unsure?</h3>
+      <p class="verdict yes">Yes, on this task, with a strong enough second model</p>
+      <p class="measured">69.0% against 60.4% for <span class="whole">bison-1</span>, at about 36% of its API cost</p>
+      <p class="small">Most of that lead is Nemotron’s own. Asking <span class="whole">mammoth-1</span> added 2.3 points. Asking <span class="whole">elephant-1</span> and <span class="whole">groundhog-1</span> instead didn’t help.</p>
+    </div>
+    <div>
+      <h3>Does asking the same model twice catch more of its mistakes?</h3>
+      <p class="verdict no">Not on this task</p>
+      <p class="measured">On the 323 questions where Nemotron was sure, it gave the same answer again every time, including the 70 it got wrong</p>
+      <p class="small">The second time, the details came in a different order. This was a small extra test, on questions I’d already used.</p>
+    </div>
+  </div>
 </section>
 
 <section class="part">
   <h2>Still open</h2>
   <ul class="open-list read">
-    <li>Do the three make the same mistakes?</li>
-    <li>Together, do they beat the large one at the same cost or less?</li>
-    <li>Is it enough to ask the cheapest first, and the others only when it’s unsure?</li>
+    <li>Does this hold for other kinds of decisions?</li>
   </ul>
 </section>
 
