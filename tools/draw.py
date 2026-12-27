@@ -104,6 +104,20 @@ def ensemble():
     dia(12,16,7,'b',True);dia(12,16,3,'B')
     return g
 
+def board():
+    """Each experiment under the one it grew out of. Full = yes, hollow = no, broken up = unclear, amber = running.
+    The tree is made up."""
+    g=G()
+    look={'yes':'111111111','no':'111101111','unclear':'101010101','running':'111111111'}
+    # x, y, parent's x and y, how it ended, length of its summary
+    for x,y,up,end,n in [(2,2,None,'no',12),(7,6,(2,2),'unclear',9),(12,10,(7,6),'no',5),(7,14,(2,2),'yes',10),(12,18,(7,14),'running',4)]:
+        if up:
+            g.line(up[0]+1,up[1]+3,up[0]+1,y+1,'B',False); g.line(up[0]+1,y+1,x-1,y+1,'B',False)
+        for k,v in enumerate(look[end]):
+            if v=='1': g.set(x+k%3,y+k//3,'l' if end=='running' else 'b')
+        g.rect(x+4,y+1,n,1,'R')
+    return g
+
 # Panels
 
 def street_wide():
@@ -221,7 +235,7 @@ def favicon():
             if v!='0': g.set(x+1,y+2,'l' if v=='2' else 'b')
     return g
 
-DRAW={'sleeve-rpt-sr':tabular(),'sleeve-night-city':city(),'sleeve-decision-ensemble':ensemble(),
+DRAW={'sleeve-rpt-sr':tabular(),'sleeve-night-city':city(),'sleeve-decision-ensemble':ensemble(),'sleeve-experiment-board':board(),
       'street-wide':street_wide(),'street-narrow':street_narrow(),'train':train(),
       'patch':patch(),'patch-row':patch_row(),'patch-out':patch_out(),
       'moods':moods(),'sound':sound(),
