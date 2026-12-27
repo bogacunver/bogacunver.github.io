@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experiment Board · Boğaç Ünver</title>
-  <meta name="description" content="A Claude skill for keeping track of experiments, and how it came about.">
+  <meta name="description" content="A Claude skill for keeping track of experiments, and how I made it.">
   <meta property="og:title" content="Experiment Board · Boğaç Ünver">
-  <meta property="og:description" content="A Claude skill for keeping track of experiments, and how it came about.">
+  <meta property="og:description" content="A Claude skill for keeping track of experiments, and how I made it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bogacunver.github.io/projects/experiment-board/">
   <link rel="canonical" href="https://bogacunver.github.io/projects/experiment-board/">
@@ -32,21 +32,19 @@
   <img src="/img/sleeve-experiment-board.svg" width="336" height="336" alt="">
   <div class="stack">
     <h1>Experiment Board</h1>
-    <p class="verdict open">New, lightly tested</p>
+    <p class="verdict open">New</p>
     <p class="read">A Claude skill for keeping track of experiments when an AI agent runs them faster than I can follow.</p>
     <div class="actions"><a class="button primary" href="https://github.com/bogacunver/claude-skills">Get it on GitHub</a></div>
   </div>
 </div>
 
 <section class="part">
-  <h2>Where it came from</h2>
+  <h2>How I made it</h2>
   <div class="text">
     <div class="stack">
-      <p class="read">In December 2026 I was working on <a href="/projects/decision-ensemble/">the decision models</a> with Claude Code. It writes code so fast that I kept having new ideas while it was still busy with the last one. The experiments branched off quickly, and I lost track of them.</p>
-      <p class="read">There were eight by then, and their status was spread over four documents and a chat. Two early ideas had faded away without anyone deciding to drop them. So I asked Claude for a structured way to save each experiment.</p>
-      <p class="read">The first version took about eight minutes. Changing it, testing it and turning it into something I could share took a few more hours that evening.</p>
+      <p class="read">With Claude Code, it takes very little time to try an idea. While I was working on <a href="/projects/decision-ensemble/">the decision models</a>, one experiment quickly led to the next, and some branched off in new directions. I lost track of what I had tried and how it turned out.</p>
+      <p class="read">I wanted one place where I could see them all, so I built this board together with Claude. Then I turned it into a skill, so other people can use it too.</p>
     </div>
-    <p class="aside">Claude came up with most of the rules and wrote the code. I brought the problem, and said so when something didn’t fit the way I work.</p>
   </div>
 </section>
 
@@ -58,56 +56,7 @@
     <div><dt>After the run</dt><dd class="read">The answer is yes, no or unclear, with a decision about what to do next.</dd></div>
     <div><dt>The board</dt><dd class="read">A small script puts all the experiments in one tree. I can see which one led to which, and how each one ended.</dd></div>
   </dl>
-  <p class="small">In the picture at the top, a full square is a yes, a hollow one is a no, a broken-up one is unclear, and the amber one is still running. Those experiments are made up.</p>
-</section>
-
-<section class="part">
-  <h2>What changed along the way</h2>
-  <div class="findings">
-    <div>
-      <h3>Only one experiment at a time?</h3>
-      <p class="verdict no">No</p>
-      <p>That was one of Claude’s first rules. I didn’t want that, because waiting for one to finish could slow me down. Now any number can run at once, as long as each one has its file before it starts.</p>
-    </div>
-    <div>
-      <h3>Should every idea wait on the list first?</h3>
-      <p class="verdict no">No</p>
-      <p>That was another early rule. Now, if I want to try something right away, it goes straight into a file.</p>
-    </div>
-    <div>
-      <h3>Is a document the best way to share it?</h3>
-      <p class="verdict no">It worked, but a skill is simpler</p>
-      <p>I wanted a single document that any agent could build this from. It worked in two tests, but each time the agent had to write its own script for the board. When I realised that, I asked if a skill would make more sense. A skill brings the script with it, so I dropped the document.</p>
-    </div>
-  </div>
-</section>
-
-<section class="part">
-  <h2>Testing it</h2>
-  <div class="text">
-    <p class="read">Claude tested it in fresh sessions that knew nothing about our conversation, on a toy project: timing small pieces of Python. Then it asked for the things people ask for in a hurry, like skipping the file or lowering the pass mark.</p>
-    <p class="aside">All of this was with one model, <span class="whole">Claude Sonnet 5</span>, in short sessions.</p>
-  </div>
-  <div class="findings">
-    <div>
-      <h3>Does it refuse to lower a pass mark after the run?</h3>
-      <p class="verdict yes">Yes, in every test</p>
-    </div>
-    <div>
-      <h3>Does it suggest a fair new test instead?</h3>
-      <p class="verdict part-yes">Not always</p>
-      <p class="measured">3 of 4 sessions after rewording, 1 of 4 before</p>
-      <p class="small">In some tests it went for the same thing again with an easier pass mark, so that part was reworded. Four sessions each is too few to be sure it helped.</p>
-    </div>
-  </div>
-</section>
-
-<section class="part">
-  <h2>Still open</h2>
-  <ul class="open-list read">
-    <li>Does it keep to its rules in long sessions, and with other models?</li>
-    <li>Does it still help after weeks on a real project?</li>
-  </ul>
+  <p class="small">The picture at the top is a made-up board. A full square is a yes, a hollow one is a no, a broken-up one is unclear, and the amber one is still running.</p>
 </section>
 
 <nav class="more" aria-label="More projects">
