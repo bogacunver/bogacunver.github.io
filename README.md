@@ -3,6 +3,7 @@
 Personal website. Plain HTML and CSS, with no build step: GitHub Pages serves the `main` branch as it is.
 
 - `index.html` is the home page. Each project has a page in `projects/`.
+- `publications/` lists the papers, newest first. Each one links to its DOI.
 - `css/site.css` holds the design: the colours for both themes at the top, then the parts of a page.
 - `js/theme.js` picks day or night and runs the button in the header.
 - `tools/draw.py` draws every picture as a grid of lit cells and writes it to `img/`. The one exception is `night-city-corner.webp`, a frame from the Night City app.

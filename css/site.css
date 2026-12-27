@@ -71,6 +71,7 @@ h2 a:hover, h3 a:hover, .more a:hover strong { text-decoration: underline; text-
 .site-head .home { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; color: var(--ink); }
 .site-head .home svg { display: block; width: 56px; height: 40px; fill: currentColor; }
 .site-head .home .lamp { fill: var(--lamp); }
+.site-head nav { display: flex; gap: 8px 24px; }
 .site-head nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); text-decoration: none; }
 .site-head nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .site-head nav a[aria-current] { font-weight: 600; }
@@ -101,6 +102,13 @@ h2 a:hover, h3 a:hover, .more a:hover strong { text-decoration: underline; text-
 .wide { display: flex; flex-direction: column; gap: 24px; }
 .wide > .sleeve img { width: 100%; height: 176px; object-fit: cover; }
 .wide .about { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 64px; align-items: start; }
+
+/* Publications */
+.papers article { display: grid; grid-template-columns: 160px minmax(0, 720px); gap: 8px 24px; align-items: baseline; border-top: 1px solid var(--line); padding: 32px 0; }
+.papers article:last-child { padding-bottom: 0; }
+.papers .year { font: 600 24px/1.25 var(--sign); }
+.papers h2 { font-size: 24px; line-height: 1.25; }
+.papers strong { font-weight: 600; color: var(--ink); }
 
 /* Project page */
 .opening { display: flex; gap: 40px; align-items: flex-end; }
@@ -161,6 +169,8 @@ tr.best th, tr.best td { font-weight: 600; }
 @media (max-width: 640px) {
   h1 { font-size: 36px; }
   .page { padding: 16px 20px 48px; }
+  .site-head nav { order: 1; flex-basis: 100%; }
+  .papers article { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
   .page, .page main { gap: 48px; }
   .intro .name, .wide .about { grid-template-columns: minmax(0, 1fr); }
   .projects { gap: 48px; }
